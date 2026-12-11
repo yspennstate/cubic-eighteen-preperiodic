@@ -1,0 +1,290 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\PP}{\mathbb P^1}
+\newcommand{\Pre}{\operatorname{Pre}}
+
+\title{A cubic rational map with eighteen rational preperiodic points}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer
+Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Research done in partnership with Axia
+(BRAG Research Partnership).}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give a rational map of degree three over the rational numbers that has at least eighteen rational preperiodic
+points and is not conjugate to a polynomial over the algebraic closure. The largest number recorded in Hutz's
+database of extreme examples for such maps is thirteen. The map is constant on the orbits of the fractional linear
+transformation $x\mapsto1/(1-x)$ of order three, so it factors through the quotient of the projective line by this
+group. Its rational preperiodic points come in triples, one triple for each rational preperiodic point of an induced
+map on the quotient line whose fiber is rational, and six such points give the eighteen.
+\end{abstract}
+
+\section{Introduction}
+
+For a rational map $f\colon\PP\to\PP$ defined over $\QQ$, let $\Pre(f,\QQ)$ be the set of points of $\PP(\QQ)$ with
+finite forward orbit, counting the point at infinity. Northcott proved that this set is finite \cite{Northcott}, and
+Morton and Silverman conjectured that its size is bounded in terms of the degree of $f$ alone, over $\QQ$ and more
+generally over number fields of bounded degree \cite{MS}. The conjecture is not known for any degree, and the best
+evidence about the possible bounds comes from examples. Hutz collected the known extreme examples in a database and
+recorded, for each degree and for polynomial and non-polynomial maps separately, the largest number of rational
+preperiodic points that has been found \cite[Table~4]{Dynabase}. A map is non-polynomial if no fractional linear
+change of coordinates over $\overline{\QQ}$ conjugates it to a polynomial. For non-polynomial maps of degree three the
+record in \cite[Table~4]{Dynabase} is thirteen, attained by maps found with a genetic algorithm
+\cite[Section~4.4]{GA}, and the problem of the largest possible number is marked open \cite[Table~8]{Dynabase}.
+
+\begin{theorem}\label{thm:main}
+The rational map
+\[
+f(x)=\frac{390x^3+2033x^2-3203x+390}{780x^3-1170x^2-1170x+780}
+\]
+has degree three, is not conjugate to a polynomial over $\overline{\QQ}$, and has at least eighteen rational
+preperiodic points:
+\[
+\infty,\ 0,\ 1,\ \tfrac12,\ 2,\ -1,\ -\tfrac{13}{2},\ \tfrac{2}{15},\ \tfrac{15}{13},\ -\tfrac{2}{13},\
+\tfrac{13}{15},\ \tfrac{15}{2},\ -\tfrac15,\ \tfrac56,\ 6,\ -5,\ \tfrac16,\ \tfrac65 .
+\]
+\end{theorem}
+
+So a non-polynomial cubic over $\QQ$ can have at least eighteen rational preperiodic points, and the constant in the
+conjecture of Morton and Silverman for degree three over $\QQ$, if it exists, is at least eighteen. The points form
+a $2$-cycle $\{\infty,\frac12\}$ with trees of depth three hanging from it; the full graph is in
+Section~\ref{sec:proof}.
+
+The idea is to look for $f$ among maps that are constant on the orbits of a group of fractional linear
+transformations. Let $g(x)=1/(1-x)$, so that $g^2(x)=(x-1)/x$ and $g^3$ is the identity, and let
+\[
+q(x)=\frac{x^3-3x+1}{x(x-1)} .
+\]
+Then $q\circ g=q$, and $q\colon\PP\to\PP$ is a quotient map of degree three for the group $\{1,g,g^2\}$. Every map of
+the form $f=M\circ q$, with $M$ a fractional linear transformation, satisfies $f\circ g=f$, and the map of
+Theorem~\ref{thm:main} is of this form with
+\[
+M(t)=\frac{390t+2033}{780t-1170}.
+\]
+Because $g$ is defined over $\QQ$ and has no rational fixed point, the fiber of $q$ over a rational point is either
+three rational points or contains none (Lemma~\ref{lem:fiber}). The dynamics of $f$ on rational points is therefore
+controlled by the induced map $h=q\circ M$ on the quotient line, which satisfies $q\circ f=h\circ q$, and the rational
+preperiodic points of $f$ come in triples (Proposition~\ref{prop:count}). The thirteen-point examples of \cite[Section~4.4]{GA} were produced by a genetic algorithm that scores general
+rational maps by their number of rational preperiodic points; such a search sees the points one at a time. In the
+family $M\circ q$ a single rational preperiodic point of $h$ with a rational fiber contributes three points at once,
+and the map of Theorem~\ref{thm:main} was found by an exact search over this family with $M$ of small height.
+
+Section~\ref{sec:quotient} sets up the quotient, Section~\ref{sec:proof} proves Theorem~\ref{thm:main}, and
+Section~\ref{sec:open} lists open problems.
+
+\section{The quotient by a group of order three}\label{sec:quotient}
+
+We use homogeneous coordinates $[X:Y]$ on $\PP$, with $x=X/Y$. In these coordinates
+\[
+g[X:Y]=[Y:Y-X],\qquad q[X:Y]=[N:D],\quad N=X^3-3XY^2+Y^3,\ D=XY(X-Y).
+\]
+The forms $N$ and $D$ have no common zero: $D$ vanishes at $[0:1]$, $[1:1]$ and $[1:0]$, where $N$ equals $1$, $-1$
+and $1$. So $q$ is a morphism of degree three. A direct substitution gives $N(Y,Y-X)=-N(X,Y)$ and
+$D(Y,Y-X)=-D(X,Y)$, hence $q\circ g=q$. The fixed points of $g$ are the roots of $x^2-x+1$, that is, the two primitive
+sixth roots of unity $\omega$ and $\overline{\omega}$, and $g$ has no other fixed point on $\PP$ (the point $\infty$ is sent
+to $0$).
+
+\begin{lemma}\label{lem:fiber}
+For every $t\in\PP(\QQ)$ the fiber $q^{-1}(t)$ is a single orbit of $\{1,g,g^2\}$ consisting of three distinct
+points, and either all three points are rational or none of them is.
+\end{lemma}
+
+\begin{proof}
+Since $q\circ g=q$, the fiber $q^{-1}(t)$ is a union of orbits of the group. It has at most three points, so it is a
+single orbit unless it contains a fixed point of $g$. The fixed points $\omega,\overline{\omega}$ satisfy $\omega^3=-1$ and
+$\omega^2-\omega=-1$, so $N(\omega,1)=\omega^3-3\omega+1=-3\omega$ and $D(\omega,1)=-1$. Hence $q(\omega)=3\omega$, and
+likewise $q(\overline{\omega})=3\overline{\omega}$; neither is rational. Hence for rational
+$t$ the fiber is an orbit of three distinct points. If one of them is rational, the others are its images under $g$
+and $g^2$, which are rational.
+\end{proof}
+
+\begin{proposition}\label{prop:count}
+Let $M$ be a fractional linear transformation defined over $\QQ$, let $f=M\circ q$ and $h=q\circ M$. Then
+$q\circ f=h\circ q$, and
+\[
+\Pre(f,\QQ)=q^{-1}\bigl(\Pre(h,\QQ)\cap q(\PP(\QQ))\bigr),\qquad
+\#\Pre(f,\QQ)=3\,\#\bigl(\Pre(h,\QQ)\cap q(\PP(\QQ))\bigr).
+\]
+\end{proposition}
+
+\begin{proof}
+The identity $q\circ f=q\circ M\circ q=h\circ q$ gives $q\circ f^n=h^n\circ q$ for all $n$. If $x$ is preperiodic for
+$f$, then $q(x)$ is preperiodic for $h$. Conversely, if $q(x)$ is preperiodic for $h$, the points $q(f^n(x))$ take
+finitely many values, and each value has at most three preimages under $q$, so $x$ is preperiodic for $f$. For a
+rational $x$ the point $q(x)$ is rational, and it lies in $q(\PP(\QQ))$; conversely, a rational point $t$ in
+$q(\PP(\QQ))$ has three rational preimages by Lemma~\ref{lem:fiber}. This gives the first identity, and the second
+follows because distinct points $t$ have disjoint fibers of three points each.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
+
+\emph{Degree.} Writing $t=[T_0:T_1]$, the transformation $M$ is $[T_0:T_1]\mapsto[390T_0+2033T_1:780T_0-1170T_1]$,
+whose determinant $390\cdot(-1170)-2033\cdot780=-2042040$ is nonzero. Hence $f=M\circ q$ has degree three, and its
+homogeneous numerator and denominator are $390N+2033D$ and $780N-1170D$. Expanding,
+\begin{align*}
+390N+2033D&=390X^3+2033X^2Y-3203XY^2+390Y^3,\\
+780N-1170D&=780X^3-1170X^2Y-1170XY^2+780Y^3,
+\end{align*}
+which are the numerator and denominator in Theorem~\ref{thm:main}. They have no common zero because $N$ and $D$ have
+none and the determinant is nonzero.
+
+\emph{The eighteen points.} The table lists six orbits of $\{1,g,g^2\}$, each written as $(x,g(x),g^2(x))$, the common
+value of $q$ on the orbit, and the common value of $f=M\circ q$. One checks the orbits from $g(x)=1/(1-x)$, and the
+values of $q$ and $f$ by substituting the first point of each orbit.
+\[
+\begin{array}{c|c|c}
+\text{orbit} & q & f\\ \hline
+\infty,\ 0,\ 1 & \infty & 1/2\\
+1/2,\ 2,\ -1 & 3/2 & \infty\\
+-13/2,\ 2/15,\ 15/13 & -2033/390 & 0\\
+-2/13,\ 13/15,\ 15/2 & 3203/390 & 1\\
+-1/5,\ 5/6,\ 6 & 199/30 & 15/13\\
+-5,\ 1/6,\ 6/5 & -109/30 & -2/13
+\end{array}
+\]
+For instance, at $x=-5$ we get $N=-109$ and $D=30$, so $q=-109/30$ and
+$f=M(-109/30)=(-13\cdot109+2033)/(13\cdot(-218-90))=616/(-4004)=-2/13$. The six values of $q$ are distinct, so the
+eighteen points are distinct, and every value in the last column is one of the eighteen points. The set is therefore
+forward invariant under $f$, and all its points are preperiodic. The graph is
+\[
+\infty\leftrightarrow\tfrac12,\qquad 0,1\mapsto\tfrac12,\qquad 2,-1\mapsto\infty,\qquad
+\bigl(-\tfrac{13}{2},\tfrac2{15},\tfrac{15}{13}\bigr)\mapsto0,\qquad
+\bigl(-\tfrac2{13},\tfrac{13}{15},\tfrac{15}2\bigr)\mapsto1,
+\]
+\[
+\bigl(-\tfrac15,\tfrac56,6\bigr)\mapsto\tfrac{15}{13},\qquad \bigl(-5,\tfrac16,\tfrac65\bigr)\mapsto-\tfrac2{13},
+\]
+with two periodic points and four, six and six points at depths one, two and three. In terms of
+Proposition~\ref{prop:count}, the points $\infty,\frac32,-\frac{2033}{390},\frac{3203}{390},\frac{199}{30},
+-\frac{109}{30}$ are rational preperiodic points of $h$ whose fibers under $q$ are rational.
+
+\emph{Not a polynomial.} Suppose $\phi\circ f\circ\phi^{-1}=P$ for a fractional linear transformation $\phi$ over
+$\overline{\QQ}$ and a polynomial $P$ of degree three. Then $P^{-1}(\infty)=\{\infty\}$, so $r=\phi^{-1}(\infty)$ is a
+fixed point of $f$ with $f^{-1}(r)=\{r\}$. Since $f(g(r))=f(r)=r$, also $g(r)\in f^{-1}(r)$, so $g(r)=r$ and $r$ is
+$\omega$ or $\overline{\omega}$. By the computation in Lemma~\ref{lem:fiber}, $q(r)=3r$, hence
+\[
+f(r)-r=\frac{1170r+2033}{2340r-1170}-r=\frac{-2340(r^2-r)+2033}{2340r-1170}=\frac{4373}{2340r-1170}\neq0,
+\]
+using $r^2-r=-1$; the denominator is nonzero since $r\ne\frac12$. So $r$ is not fixed, a contradiction. \qed
+
+\begin{remark}
+The proof shows only that the eighteen points are preperiodic; it does not determine the whole set $\Pre(f,\QQ)$.
+By Proposition~\ref{prop:count} its size is a multiple of three.
+\end{remark}
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}
+\item Is $\#\Pre(f,\QQ)=18$ for the map of Theorem~\ref{thm:main}? By Proposition~\ref{prop:count} this is the
+statement that $h=q\circ M$ has no further rational preperiodic point in $q(\PP(\QQ))$. The proof only exhibits a
+forward-invariant set; excluding other points requires a complete determination of $\Pre(h,\QQ)$, for example by
+bounding periods through reduction modulo primes of good reduction and then bounding tails, which the present
+argument does not attempt.
+
+\item Can a non-polynomial cubic over $\QQ$ have more than eighteen rational preperiodic points? Within the family
+$M\circ q$ the count is a multiple of three, so the next value is twenty-one, which requires seven rational
+preperiodic points of $h$ with rational fibers. The search that produced Theorem~\ref{thm:main} covers $M$ of bounded
+height only, and the proof gives no bound for the family or outside it.
+
+\item What is the constant in the conjecture of Morton and Silverman \cite{MS} for maps of degree three over $\QQ$?
+Theorem~\ref{thm:main} shows that it is at least eighteen. No upper bound is known for any degree \cite{Dynabase}, and
+nothing in the construction bears on one.
+
+\item Long cycles and tails. The rational records for non-polynomial cubics are a cycle of length eight and a tail of
+length eight \cite[Table~4]{Dynabase}, while the map of Theorem~\ref{thm:main} has a $2$-cycle and tails of length
+three. A rational cycle of $f$ of length $n$ maps under $q$ to a rational cycle of $h$ whose length divides $n$, so
+long cycles in the family $M\circ q$ come from long cycles of $h$ with rational fibers. Do maps of this family reach
+the cycle or tail records? The search was organized around short cycles of $h$, and the proof says nothing about
+long ones.
+
+\item Other groups and fields. The same reduction works for any finite group of fractional linear transformations
+defined over a number field $K$: the rational preperiodic points of $M\circ q$ come in orbits of the group. For
+quadratic fields the records in \cite{Dynabase} are known only for a few types of maps. Does the quotient construction
+give new records over quadratic fields, or in degree four with the Klein four-group? Lemma~\ref{lem:fiber} uses that
+$g$ has no fixed point over the field; when the group has $K$-rational fixed points, the fibers over the branch
+values are no longer full orbits and the count in Proposition~\ref{prop:count} has to be corrected.
+\end{enumerate}
+
+\section*{Code and data availability}
+The script \texttt{verify.py} (Python~3, exact integer arithmetic) checks the numerator and denominator of $f$, the
+degree, the six fibers of $q$ by exact factorization, the forward invariance of the eighteen points and their depths;
+its output is \texttt{VERIFY.log}. It also checks a thirteen-point example from \cite[Section~4.4]{GA}. The script
+\texttt{cyclic\_search.py} is the exact search over maps $M\circ q$ that produced $f$, with output
+\texttt{CYCLIC\_SEARCH.log}. Both are distributed with the source files at
+\url{https://github.com/yspennstate/cubic-eighteen-preperiodic}. The work used Math Brain~\cite{MathBrainRepo}.
+
+\section*{Acknowledgments}
+This work was done by multiple AI agents, Claude (Anthropic) and Codex (OpenAI), connected to Math
+Brain~\cite{MathBrainRepo} and working inside the Brain framework~\cite{BrainFramework}; see also the Math Brain
+paper~\cite{MathBrainPaper}.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons
+Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs,
+by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia
+through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its
+education credits program (credit 530550103).
+
+\begin{thebibliography}{99}
+
+\bibitem{GA}
+B.~Hutz, A genetic algorithm for generating extreme examples in arithmetic dynamics, arXiv:2601.11482v2 (2026).
+
+\bibitem{Dynabase}
+B.~Hutz, Dynabase: a database of extreme examples in arithmetic dynamics, arXiv:2611.26727 (2026).
+
+\bibitem{MS}
+P.~Morton and J.~H.~Silverman, Rational periodic points of rational functions, Int. Math. Res. Not. 1994, no.~2,
+97--110.
+
+\bibitem{Northcott}
+D.~G.~Northcott, Periodic points on an algebraic variety, Ann. of Math. (2) 51 (1950), 167--177,
+doi:10.2307/1969504.
+
+\bibitem{MathBrainRepo}
+Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026.
+\url{https://github.com/yspennstate/math-brain-public}
+
+\bibitem{MathBrainPaper}
+Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, October 2026.
+\url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}
+
+\bibitem{BrainFramework}
+Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026.
+\url{https://github.com/yspennstate/brain-framework-public}
+
+\end{thebibliography}
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI systems working on open problems in mathematics; the author chose the
+project and its list of problems, from which the question of exceeding the record in \cite[Tables~4 and~8]{Dynabase}
+was taken. An OpenAI Codex session (model gpt-6.2-sol) wrote the search \texttt{cyclic\_search.py}, found the map, and
+wrote the proof of Theorem~\ref{thm:main} and the script \texttt{verify.py}. A second Codex session of the same model,
+given only the statement and the proof, checked the proof line by line. Claude Opus 5.5 (Anthropic) checked the
+eighteen values and the argument against polynomial conjugacy by hand, checked the cited records against
+\cite{Dynabase,GA}, added Lemma~\ref{lem:fiber} and Proposition~\ref{prop:count}, and wrote the present text and the
+open problems; a second Claude Opus 5.5 session read the text independently. No proof assistant was used. The
+problem, the records it refers to and the thirteen-point examples are due to Hutz \cite{Dynabase,GA}; the finiteness
+theorem is Northcott's \cite{Northcott} and the conjecture is due to Morton and Silverman \cite{MS}. The new parts are
+the map of Theorem~\ref{thm:main}, Lemma~\ref{lem:fiber} and Proposition~\ref{prop:count}. The human author directed
+and authorized the final release of this paper, stands behind every mathematical claim, citation and any remaining
+error, and assumes full and sole scholarly responsibility.
+
+\end{document}

@@ -1,0 +1,5 @@
+height=125 anchor_height=38 seed=none fibers=9592 anchor_points=1800
+count=1 kind='fixed two branches' best=9 matrix=(54834, 2026009, 0, 54910) seeds=((1, 0),) points=[(-38, 1), (-37, 1), (0, 1), (1, 0), (1, 1), (1, 38), (1, 39), (38, 37), (39, 38)]
+count=145 kind='fixed two branches' best=12 matrix=(1482, 54757, 0, 56980) seeds=((1, 0),) points=[(-38, 1), (-1, 1), (-1, 38), (0, 1), (1, 0), (1, 1), (1, 2), (1, 39), (2, 1), (38, 39), (39, 1), (39, 38)]
+count=503779 kind='2-cycle tail-0' best=18 matrix=(390, 2033, 780, -1170) seeds=((1, 0), (1, 2)) points=[(-13, 2), (-5, 1), (-2, 13), (-1, 1), (-1, 5), (0, 1), (1, 0), (1, 1), (1, 2), (1, 6), (2, 1), (2, 15), (5, 6), (6, 1), (6, 5), (13, 15), (15, 2), (15, 13)]
+count=503780 counts={'fixed two branches': 82167, 'fixed tail': 84049, '2-cycle tail-0': 84462, '2-cycle tail-1': 84462, '3-cycle': 168640} elapsed=5.38s
