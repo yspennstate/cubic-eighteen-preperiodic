@@ -1,10 +1,10 @@
 # A cubic rational map with eighteen rational preperiodic points
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25094248.svg)](https://doi.org/10.5281/zenodo.25094248)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25167885.svg)](https://doi.org/10.5281/zenodo.25167885)
 
 Author: Yitzchak Shmalo, The Hebrew University of Jerusalem.
 
-Archived on Zenodo: https://doi.org/10.5281/zenodo.25094248
+Archived on Zenodo: https://doi.org/10.5281/zenodo.25167885
 
 ## Abstract
 
