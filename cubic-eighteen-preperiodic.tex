@@ -44,6 +44,9 @@ preperiodic points that has been found \cite[Table~4]{Dynabase}. A map is non-po
 change of coordinates over $\overline{\QQ}$ conjugates it to a polynomial. For non-polynomial maps of degree three the
 record in \cite[Table~4]{Dynabase} is thirteen, attained by maps found with a genetic algorithm
 \cite[Section~4.4]{GA}, and the problem of the largest possible number is marked open \cite[Table~8]{Dynabase}.
+For rational cycles the same table records length eight for non-polynomial cubics, and Shmalo~\cite[Theorem~1]{ShCyc}
+gives a non-polynomial cubic with a rational point of exact period nine, found by interpolation searches rather
+than by the quotient construction used below.
 
 \begin{theorem}\label{thm:main}
 The rational map
@@ -203,8 +206,9 @@ height only, and the proof gives no bound for the family or outside it.
 Theorem~\ref{thm:main} shows that it is at least eighteen. No upper bound is known for any degree \cite{Dynabase}, and
 nothing in the construction bears on one.
 
-\item Long cycles and tails. The rational records for non-polynomial cubics are a cycle of length eight and a tail of
-length eight \cite[Table~4]{Dynabase}, while the map of Theorem~\ref{thm:main} has a $2$-cycle and tails of length
+\item Long cycles and tails. For non-polynomial cubics \cite[Table~4]{Dynabase} records a cycle of length eight and a tail
+of length eight, and a non-polynomial cubic with a rational point of exact period nine is given in
+\cite[Theorem~1]{ShCyc}, while the map of Theorem~\ref{thm:main} has a $2$-cycle and tails of length
 three. A rational cycle of $f$ of length $n$ maps under $q$ to a rational cycle of $h$ whose length divides $n$, so
 long cycles in the family $M\circ q$ come from long cycles of $h$ with rational fibers. Do maps of this family reach
 the cycle or tail records? The search was organized around short cycles of $h$, and the proof says nothing about
@@ -254,6 +258,10 @@ P.~Morton and J.~H.~Silverman, Rational periodic points of rational functions, I
 \bibitem{Northcott}
 D.~G.~Northcott, Periodic points on an algebraic variety, Ann. of Math. (2) 51 (1950), 167--177,
 doi:10.2307/1969504.
+
+\bibitem{ShCyc}
+Y.~Shmalo, \emph{Rational cycles of length nine and eleven for non-polynomial cubic and quartic maps}, Zenodo (2026).
+\url{https://doi.org/10.5281/zenodo.25095315}
 
 \bibitem{MathBrainRepo}
 Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026.
