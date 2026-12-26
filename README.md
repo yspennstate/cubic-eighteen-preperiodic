@@ -12,7 +12,7 @@ We give a rational map of degree three over the rational numbers that has at lea
 
 ## Files
 
-- `cubic-eighteen-preperiodic.tex`, `cubic-eighteen-preperiodic.pdf`: the paper.
+- `cubic-eighteen-preperiodic.tex`, [`cubic-eighteen-preperiodic.pdf`](cubic-eighteen-preperiodic.pdf): the paper.
 - `verify.py`: exact check of the degree, the six fibers, forward invariance of the eighteen points and their depths (Python 3); output in `VERIFY.log`.
 - `cyclic_search.py`: the exact search over maps of the form M(q(x)) that produced the example; output in `CYCLIC_SEARCH.log`.
 
